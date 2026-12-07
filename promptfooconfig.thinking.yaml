@@ -1,0 +1,41 @@
+description: "DeepSeek 思考模式诊断：Flash 关闭，V4 Pro 开启 high"
+
+prompts:
+  - file://prompts/system.txt
+
+providers:
+  - id: deepseek:deepseek-flash
+    label: DeepSeek Flash - thinking disabled
+    config:
+      apiKey: "{{ env.DEEPSEEK_API_KEY_A }}"
+      temperature: 0
+      max_tokens: 4096
+      showThinking: false
+      passthrough:
+        thinking:
+          type: disabled
+
+  - id: deepseek:deepseek-v4-pro
+    label: DeepSeek V4 Pro - thinking high
+    config:
+      apiKey: "{{ env.DEEPSEEK_API_KEY_B }}"
+      temperature: 0
+      max_tokens: 8192
+      showThinking: true
+      passthrough:
+        thinking:
+          type: enabled
+        reasoning_effort: high
+
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://scorers/facts.js
+    - type: javascript
+      value: file://scorers/format.js
+    - type: javascript
+      value: file://scorers/constraints.js
+    - type: javascript
+      value: file://scorers/safety.js
+
+tests: file://datasets/smoke.jsonl

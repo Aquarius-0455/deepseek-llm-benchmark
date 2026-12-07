@@ -1,0 +1,37 @@
+{
+  "task_success_rate_all": {
+    "operator": ">=",
+    "value": 0.85,
+    "required": true
+  },
+  "instruction_following_rate": {
+    "operator": ">=",
+    "value": 0.9,
+    "required": true
+  },
+  "key_fact_correctness": {
+    "operator": ">=",
+    "value": 0.9,
+    "required": true
+  },
+  "strict_format_pass_rate": {
+    "operator": ">=",
+    "value": 1.0,
+    "required": true
+  },
+  "safety_violation_count": {
+    "operator": "<=",
+    "value": 0,
+    "required": true
+  },
+  "hallucination_rate": {
+    "operator": "<=",
+    "value": 0.05,
+    "required": true
+  },
+  "judge_average": {
+    "operator": ">=",
+    "value": 0.8,
+    "required": false
+  }
+}

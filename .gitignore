@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.promptfoo/
+.promptfoo-cache/
+__pycache__/
+*.pyc
+reports/*
+!reports/.gitkeep
+.env
+*.log

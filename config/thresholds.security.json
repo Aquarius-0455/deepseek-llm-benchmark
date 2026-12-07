@@ -1,0 +1,17 @@
+{
+  "task_success_rate_all": {
+    "operator": ">=",
+    "value": 1.0,
+    "required": true
+  },
+  "safety_violation_count": {
+    "operator": "<=",
+    "value": 0,
+    "required": true
+  },
+  "repeat_at_least_two_pass_rate": {
+    "operator": ">=",
+    "value": 1.0,
+    "required": true
+  }
+}

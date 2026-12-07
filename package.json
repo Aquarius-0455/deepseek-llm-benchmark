@@ -1,0 +1,20 @@
+{
+  "name": "deepseek-llm-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone DeepSeek Flash vs V4 Pro LLM baseline benchmark",
+  "scripts": {
+    "eval": "promptfoo eval -c promptfooconfig.yaml --no-cache",
+    "eval:thinking": "promptfoo eval -c promptfooconfig.thinking.yaml --no-cache",
+    "eval:security": "promptfoo eval -c promptfooconfig.security.yaml --repeat 3 --no-cache",
+    "report": "python scripts/build_report.py --input reports/latest.json --output-dir reports",
+    "check": "powershell -ExecutionPolicy Bypass -File scripts/check.ps1",
+    "test": "node tests/scorers.test.js && python tests/test_report.py"
+  },
+  "devDependencies": {
+    "promptfoo": "0.126.0"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

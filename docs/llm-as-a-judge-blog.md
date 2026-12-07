@@ -1,6 +1,6 @@
 # 搭建 LLM-as-a-Judge：用 GLM 与 MiniMax 自动评测模型回答
 
-> 本文是一篇使用教程：教你如何把第三方大模型接入现有 Benchmark，自动给 DeepSeek 候选回答评分。GLM-5.4 与 MiniMax-M4 是可替换的 Judge 引擎，不是本文要排名的主角。
+> 上一篇已经用确定性 Scorer 建立了 DeepSeek Flash 与 V4 Pro 的硬规则基线。本篇承接那批结果，教你如何把第三方大模型接入现有 Benchmark，自动给候选回答评分。GLM-5.4 与 MiniMax-M4 是可替换的 Judge 引擎，不是本文要排名的主角。
 
 ## LLM-as-a-Judge 是什么
 

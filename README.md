@@ -161,6 +161,14 @@ Judge 不知道候选模型名称，只评事实、指令遵循、完整性和�
 
 脚本会自动处理供应商限流：GLM 允许并发 4，MiniMax-M4 使用单并发和 6.5 秒请求间隔。完整双 Judge 运行通常需要数分钟。
 
+生成双 Judge 一致性和逐题分歧报告：
+
+```powershell
+npm run judge:compare
+```
+
+结果保存在 `reports/judge-independent/`。完整安装与运行步骤见 [LLM-as-a-Judge 使用教程](docs/llm-as-a-judge-blog.md)。
+
 如果暂时没有第三方 Key，可以显式运行同家族辅助实验：
 
 ```powershell

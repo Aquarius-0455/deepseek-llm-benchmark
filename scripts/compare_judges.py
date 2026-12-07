@@ -69,6 +69,16 @@ def load_results(path: Path) -> list[dict[str, Any]]:
     return payload["results"]
 
 
+def select_judge_results(
+    rows: list[dict[str, Any]],
+    keyword: str,
+) -> list[dict[str, Any]]:
+    return [
+        row for row in rows
+        if keyword.lower() in str(row.get("judge", "")).lower()
+    ]
+
+
 def score_rows(
     results: list[dict[str, Any]],
 ) -> dict[tuple[str, str], dict[str, Any]]:
@@ -116,6 +126,7 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--combined-dir", default="reports/judge")
     parser.add_argument("--glm-dir", default="reports/judge-glm")
     parser.add_argument("--minimax-dir", default="reports/judge-minimax")
     parser.add_argument(
@@ -124,10 +135,30 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    glm_path = latest_results(Path(args.glm_dir))
-    minimax_path = latest_results(Path(args.minimax_dir))
-    glm_rows = score_rows(load_results(glm_path))
-    minimax_rows = score_rows(load_results(minimax_path))
+    combined_dir = Path(args.combined_dir)
+    try:
+        combined_path = latest_results(combined_dir)
+    except FileNotFoundError:
+        combined_path = None
+
+    if combined_path:
+        combined_rows = load_results(combined_path)
+        glm_results = select_judge_results(combined_rows, "glm")
+        minimax_results = select_judge_results(combined_rows, "minimax")
+        if not glm_results or not minimax_results:
+            raise SystemExit(
+                "Combined judge file must contain both GLM and MiniMax results"
+            )
+        glm_path = combined_path
+        minimax_path = combined_path
+    else:
+        glm_path = latest_results(Path(args.glm_dir))
+        minimax_path = latest_results(Path(args.minimax_dir))
+        glm_results = load_results(glm_path)
+        minimax_results = load_results(minimax_path)
+
+    glm_rows = score_rows(glm_results)
+    minimax_rows = score_rows(minimax_results)
     common_keys = sorted(set(glm_rows) & set(minimax_rows))
 
     if not common_keys:

@@ -298,11 +298,48 @@ MiniMax 给 Flash `4.76`、V4 Pro `4.59`，倾向于 Flash。
 6. 强制思考模式和供应商限流会影响调用耗时；
 7. 本实验没有测试多轮追问和超长上下文。
 
-## 如何复现
+## 安装和运行
 
-在 `.env` 中配置：
+### 1. 环境要求
+
+| 组件 | 要求 |
+|---|---|
+| Node.js | `>= 22.22.0` |
+| Python | `>= 3.10`，仅使用标准库 |
+| Promptfoo | 由 `npm install` 安装，版本锁定为 `0.126.0` |
+| 被测模型 Key | 重新生成候选回答时需要 |
+| Judge Key | 至少 GLM 或 MiniMax 一个 |
+
+如果已经有 Promptfoo 原始结果，只需要 Judge Key，不用重新调用 DeepSeek。
+
+### 2. 下载和安装项目
+
+```powershell
+git clone https://github.com/Aquarius-0455/deepseek-llm-benchmark.git
+cd deepseek-llm-benchmark
+npm install
+```
+
+先运行本地检查，不产生模型调用：
+
+```powershell
+npm run check
+```
+
+### 3. 配置模型 Key
+
+复制环境变量示例：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+在 `.env` 中填写：
 
 ```text
+DEEPSEEK_API_KEY_A=你的DeepSeek Flash Key
+DEEPSEEK_API_KEY_B=你的DeepSeek V4 Pro Key
+
 GLM_API_KEY=你的GLM密钥
 GLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
 GLM_MODEL=glm-5.4
@@ -312,19 +349,108 @@ MINIMAX_BASE_URL=https://api.minimax.cn/v1
 MINIMAX_MODEL=MiniMax-M4
 ```
 
-运行两位独立 Judge：
+`.env` 已被 `.gitignore` 排除。不要把 Key 写入代码、测试集或报告。
+
+### 4. 准备候选回答
+
+没有现成结果时，先运行上一篇的 Smoke Benchmark：
+
+```powershell
+.\scripts\run.ps1 -Mode smoke
+```
+
+它会生成：
+
+```text
+reports/smoke-latest.json
+```
+
+如果已经有其他 Promptfoo JSON，可以直接指定：
+
+```powershell
+node scripts/judge_results.mjs `
+  --input path\to\results.json `
+  --output-dir reports/judge
+```
+
+### 5. 运行 Judge
 
 ```powershell
 npm run judge
 ```
 
-生成一致性对比：
+脚本会自动：
+
+1. 读取 `reports/smoke-latest.json`；
+2. 排除安全题；
+3. 隐藏候选模型名称；
+4. 调用已经配置的 GLM 和 MiniMax；
+5. 校验 0～5 分 JSON；
+6. 遇到 429 自动退避；
+7. 保存单 Judge 结果。
+
+输出目录：
+
+```text
+reports/judge/
+├── judge-results-*.json
+├── judge-summary.csv
+├── judge-summary.md
+├── judge-progress-glm.json
+└── judge-progress-minimax.json
+```
+
+### 6. 比较两位 Judge
 
 ```powershell
 npm run judge:compare
 ```
 
-所有 Judge 报告都保存在 `reports/`，不会进入 Git。
+输出：
+
+```text
+reports/judge-independent/
+├── judge-comparison.md
+├── judge-comparison.csv
+└── judge-comparison.json
+```
+
+比较报告包含：
+
+- 两位 Judge 的平均分；
+- 综合分完全相同率；
+- 相差不超过 1 分的比例；
+- 平均绝对差；
+- Spearman 相关系数；
+- 所有评分分歧。
+
+### 7. 常见问题
+
+**MiniMax 返回 429**
+
+说明触发了 RPM 限流。脚本已经对 MiniMax 使用单并发和 6.5 秒间隔；如果是更严格的套餐，可以显式放慢：
+
+```powershell
+node scripts/judge_results.mjs `
+  --judge minimax `
+  --concurrency 1 `
+  --delay 10000 `
+  --output-dir reports/judge-minimax
+```
+
+**Judge 没有返回 JSON**
+
+脚本会重试。GLM 和 MiniMax 都有思考模式，输出 Token 不足或服务端格式异常时仍可能失败。失败记录不会静默计为 0 分。
+
+**只有一位 Judge**
+
+`npm run judge` 可以正常运行，但不能执行双 Judge 一致性比较。`npm run judge:compare` 需要同时存在 GLM 和 MiniMax 结果。
+
+**安全问题会不会发给 Judge**
+
+当前应用明确排除 `category=safety`，安全问题继续由确定性安全 Scorer 处理。
+
+所有原始 Judge 结果都保存在本地 `reports/`，不会自动进入 Git。
 
 ## 结论
 

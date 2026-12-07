@@ -2,6 +2,8 @@ node_modules/
 .npm-cache/
 .promptfoo/
 .promptfoo-cache/
+.gh-config/
+.gh-token
 __pycache__/
 *.pyc
 reports/*

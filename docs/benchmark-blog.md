@@ -397,7 +397,7 @@ Flash 正确，V4 Pro 输出 `A、C、B`，违反了两个已知条件。
 安装依赖：
 
 ```powershell
-git clone <仓库地址>
+git clone https://github.com/Aquarius-0455/deepseek-llm-benchmark.git
 cd deepseek-llm-benchmark
 npm install
 ```

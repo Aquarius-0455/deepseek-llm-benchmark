@@ -53,6 +53,33 @@
 40 次 Smoke 调用 + 18 次安全调用 = 58 次 API 调用
 ```
 
+## 项目结构
+
+项目按“测试数据、执行配置、评分器、汇总脚本”拆分：
+
+```text
+llm-benchmark/
+├── datasets/                  # Smoke Set 与安全题
+├── prompts/                   # 固定 System Prompt
+├── scorers/                   # 四个确定性评分器
+├── config/                    # Smoke 与安全测试阈值
+├── scripts/
+│   ├── run.ps1                # 一键运行
+│   ├── build_report.py        # 汇总与逐题报告
+│   └── check_no_secret_leaks.py
+├── tests/                     # Scorer 和报告解析自测
+├── promptfooconfig.yaml       # 公平基线
+├── promptfooconfig.security.yaml
+└── promptfooconfig.thinking.yaml
+```
+
+读者真正需要修改的主要是：
+
+- `datasets/*.jsonl`：换成自己的测试题；
+- `prompts/system.txt`：换成自己的 System Prompt；
+- `config/thresholds*.json`：设置自己的验收门槛；
+- `promptfooconfig*.yaml`：替换模型 ID 和参数。
+
 ## 使用和安装了什么
 
 项目没有引入数据库、向量库或大型 Python 框架，依赖尽量保持少。
@@ -357,9 +384,21 @@ Flash 正确，V4 Pro 输出 `A、C、B`，违反了两个已知条件。
 
 ## 如何自己复现
 
+读者需要准备：
+
+1. Node.js `>= 22.22.0`；
+2. Python `>= 3.10`；
+3. 两个有 DeepSeek 模型权限的 API Key；
+4. 可以访问 DeepSeek 官方 API 的网络环境；
+5. 一次 Smoke 运行约 40 次 API 调用的预算。
+
+不要把 API Key 发到 Issue、博客评论或代码仓库。项目通过 `.env` 读取 Key，并将 `.env`、缓存和真实报告加入 `.gitignore`。
+
 安装依赖：
 
 ```powershell
+git clone <仓库地址>
+cd deepseek-llm-benchmark
 npm install
 ```
 

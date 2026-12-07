@@ -298,6 +298,27 @@ MiniMax 给 Flash `4.76`、V4 Pro `4.59`，倾向于 Flash。
 6. 强制思考模式和供应商限流会影响调用耗时；
 7. 本实验没有测试多轮追问和超长上下文。
 
+## 先说明：LLM-as-a-Judge 怎么“安装”
+
+LLM-as-a-Judge 本身不是统一的 pip 包、npm 包或桌面软件，它是“让模型按照 Rubric 评审另一批模型输出”的应用模式。
+
+本项目已经把这种模式实现成了两个脚本：
+
+```text
+scripts/judge_results.mjs   # 调用 Judge、校验评分、处理限流
+scripts/compare_judges.py   # 汇总平均分和 Judge 一致性
+```
+
+因此这里所说的“安装”，实际是安装这个可运行项目：
+
+1. 安装 Node.js 和 Python；
+2. 下载本项目；
+3. 执行 `npm install`；
+4. 配置模型 Key；
+5. 运行 Judge 脚本。
+
+不需要安装 DeepEval、LangChain、数据库或 Docker。Python 部分只使用标准库，`npm install` 主要安装 Promptfoo `0.126.0` 及其依赖。
+
 ## 安装和运行
 
 ### 1. 环境要求
@@ -307,6 +328,7 @@ MiniMax 给 Flash `4.76`、V4 Pro `4.59`，倾向于 Flash。
 | Node.js | `>= 22.22.0` |
 | Python | `>= 3.10`，仅使用标准库 |
 | Promptfoo | 由 `npm install` 安装，版本锁定为 `0.126.0` |
+| PowerShell | 当前 Smoke 一键脚本使用 PowerShell，Windows 环境最直接 |
 | 被测模型 Key | 重新生成候选回答时需要 |
 | Judge Key | 至少 GLM 或 MiniMax 一个 |
 
@@ -314,7 +336,17 @@ MiniMax 给 Flash `4.76`、V4 Pro `4.59`，倾向于 Flash。
 
 ### 2. 下载和安装项目
 
+Windows PowerShell：
+
 ```powershell
+git clone https://github.com/Aquarius-0455/deepseek-llm-benchmark.git
+cd deepseek-llm-benchmark
+npm install
+```
+
+Linux 或 macOS：
+
+```bash
 git clone https://github.com/Aquarius-0455/deepseek-llm-benchmark.git
 cd deepseek-llm-benchmark
 npm install
@@ -332,6 +364,12 @@ npm run check
 
 ```powershell
 Copy-Item .env.example .env
+```
+
+Linux 或 macOS 使用：
+
+```bash
+cp .env.example .env
 ```
 
 在 `.env` 中填写：

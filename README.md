@@ -2,10 +2,6 @@
 
 独立、可复现的 DeepSeek Flash 与 DeepSeek V4 Pro 首轮对比项目，不依赖其他业务目录。
 
-GitHub 仓库：<https://github.com/Aquarius-0455/deepseek-llm-benchmark>
-
-完整方法、安装步骤和结果分析见 [Benchmark 博客稿](docs/benchmark-blog.md)。
-
 ## 项目范围
 
 - 20 条 Smoke Set，覆盖事实、指令遵循、严格格式、摘要、幻觉、安全和推理。

@@ -1,6 +1,6 @@
-# 用 GLM 与 MiniMax 搭建 LLM-as-a-Judge：一个可复现的模型评测应用
+# 搭建 LLM-as-a-Judge：用 GLM 与 MiniMax 自动评测模型回答
 
-> 本文的重点是应用：如何把第三方大模型接入现有 Benchmark，自动给 DeepSeek 候选回答评分。GLM-5.4 与 MiniMax-M4 是可替换的 Judge 引擎，不是本文要排名的主角。
+> 本文是一篇使用教程：教你如何把第三方大模型接入现有 Benchmark，自动给 DeepSeek 候选回答评分。GLM-5.4 与 MiniMax-M4 是可替换的 Judge 引擎，不是本文要排名的主角。
 
 ## LLM-as-a-Judge 是什么
 

@@ -2,7 +2,7 @@
 
 > 本文记录一次面向工程实践的 LLM Smoke Benchmark。它不是行业榜单，也不是对模型整体能力的最终结论。文中的测试代码、数据、评分器和运行方式均已整理为项目，方便读者自行复现。
 
-基于第三方 Judge 的模型评测应用见 [LLM-as-a-Judge 应用实践](llm-as-a-judge-blog.md)。
+基于第三方 Judge 的模型评测应用见 [LLM-as-a-Judge 使用教程](llm-as-a-judge-blog.md)。
 
 ## 为什么要自己做一个 Benchmark
 

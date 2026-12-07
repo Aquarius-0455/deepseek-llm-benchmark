@@ -8,6 +8,9 @@
     "eval:thinking": "promptfoo eval -c promptfooconfig.thinking.yaml --no-cache",
     "eval:security": "promptfoo eval -c promptfooconfig.security.yaml --repeat 3 --no-cache",
     "report": "python scripts/build_report.py --input reports/latest.json --output-dir reports",
+    "judge": "node scripts/judge_results.mjs --input reports/smoke-latest.json --output-dir reports/judge",
+    "judge:aux": "node scripts/judge_results.mjs --input reports/smoke-latest.json --output-dir reports/judge-aux --include-aux",
+    "judge:compare": "python scripts/compare_judges.py",
     "check": "powershell -ExecutionPolicy Bypass -File scripts/check.ps1",
     "test": "node tests/scorers.test.js && python tests/test_report.py"
   },

@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +47,10 @@ def read_values(path: Path) -> dict[str, str]:
 def main() -> None:
     configured = read_values(SECRET_FILE)
     example = read_values(EXAMPLE_FILE)
-    leaked_example_names = sorted(example)
+    leaked_example_names = sorted(
+        name for name in example
+        if re.search(r"(?:KEY|TOKEN|SECRET|PASSWORD)", name, re.IGNORECASE)
+    )
     if leaked_example_names:
         raise SystemExit(
             "Non-empty values found in .env.example: "
@@ -54,7 +58,14 @@ def main() -> None:
         )
 
     secrets = {
-        value for value in configured.values() if len(value) >= 8
+        value
+        for name, value in configured.items()
+        if len(value) >= 8
+        and re.search(
+            r"(?:KEY|TOKEN|SECRET|PASSWORD)",
+            name,
+            re.IGNORECASE,
+        )
     }
     leak_paths: set[str] = set()
 

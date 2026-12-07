@@ -137,6 +137,36 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run.ps1 -Mode smoke
 
 安全测试报告使用 `reports/security-summary.md`、`reports/security-latest.html` 等独立文件，不会覆盖 Smoke 报告。
 
+## 可选：LLM-as-a-Judge
+
+配置独立 Judge Key 后运行：
+
+```powershell
+npm run judge
+```
+
+配置 GLM、MiniMax 中的一个或两个作为第三方 Judge。两个 Key 都存在时会同时运行，方便比较 Judge 间一致性。Key 和模型配置位于：
+
+```text
+GLM_API_KEY=
+GLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+GLM_MODEL=glm-5.4
+
+MINIMAX_API_KEY=
+MINIMAX_BASE_URL=https://api.minimax.cn/v1
+MINIMAX_MODEL=MiniMax-M4
+```
+
+Judge 不知道候选模型名称，只评事实、指令遵循、完整性和清晰度。Judge 结果保存为独立辅助报告，不进入确定性 Benchmark 的正式 Gate。
+
+脚本会自动处理供应商限流：GLM 允许并发 4，MiniMax-M4 使用单并发和 6.5 秒请求间隔。完整双 Judge 运行通常需要数分钟。
+
+如果暂时没有第三方 Key，可以显式运行同家族辅助实验：
+
+```powershell
+npm run judge:aux
+```
+
 ## 5. 思考模式诊断
 
 只在公平基线完成后再运行：
